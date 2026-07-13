@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whats For Dinner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <style>
+        .nav-tabs .nav-link {
+            color: #6c757d;
+            border: none;
+        }
+
+        .nav-tabs .nav-link:hover {
+            color: #f97316;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: #f97316;
+            border-bottom: 3px solid #f97316;
+            background-color: transparent;
+        }
+
+        .card-scroll {
+            max-height: 850px;
+            overflow-y: auto;
+        }
+
+        .card-scroll::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .card-scroll::-webkit-scrollbar-track {
+            background-color: #fff7ed;
+            border-radius: 20px;
+        }
+
+        .card-scroll::-webkit-scrollbar-thumb {
+            background-color: #ef914492;
+            border-radius: 20px;
+        }
+
+        .card-scroll::-webkit-scrollbar-thumb:hover {
+            background: #ea5a0cb0;
+        }
+
+        .recipe-btn {
+            background-color: #ffedd4;
+            transition: 0.3s;
+        }
+
+        .recipe-btn:hover {
+            background-color: #f97316;
+        }
+
+        .recipe-btn:hover i {
+            color: white !important;
+        }
+    </style>
+</head>
+
+<body style="background: linear-gradient(to bottom right, #fff7ed, #fffbeb, #fefce8);">
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm border-bottom border-warning-subtle py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <div class="rounded-circle d-flex justify-content-center align-items-center me-3"
+                    style="width:50px;height:50px;background:linear-gradient(135deg,#f97316,#ef4444);">
+                    <i class="fa-solid fa-utensils text-white fs-4"></i>
+                </div>
+                <div>
+                    <h4 class="fw-bold mb-0">What's For Dinner</h4>
+                    <small class="text-secondary"> Your daily meal inspiration</small>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item me-lg-3">
+                        <a class="nav-link text-secondary" href="#"> <i class="fa-solid fa-bookmark fs-5"></i></a>
+                    </li>
+                    <li class="nav-item me-lg-3">
+                        <a class="nav-link text-secondary" href="#"><i
+                                class="fa-solid fa-clock-rotate-left fs-5"></i></a>
+                    </li>
+                    <li class="nav-item me-lg-3">
+                        <a class="nav-link text-secondary" href="#"> <i class="fa-solid fa-gear fs-5"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-4.jpg"
+                            class="rounded-circle border border-2 border-warning" width="45" height="45" alt="Profile">
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-5">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="row g-0">
+                <div class="col-lg-5 position-relative">
+                    <img id="recipe-image"
+                        src="https://storage.googleapis.com/uxpilot-auth.appspot.com/c987e47793-062e728ad4ccc343589c.png"
+                        class="img-fluid w-100 h-100 object-fit-cover" style="min-height:600px;" alt="Recipe Image" />
+                    <div class="position-absolute top-0 start-0 m-4">
+                        <div class="bg-white rounded-pill shadow px-3 py-2">
+                            <i class="fa-solid fa-star text-warning"></i>
+                            <span id="rating-average" class="fw-bold ms-1">4.8</span>
+                            <small id="rating-quantity" class="text-muted">(234 Reviews)</small>
+                        </div>
+                    </div>
+                    <div class="position-absolute bottom-0 start-0 end-0 m-4 bg-white rounded-4 shadow p-4">
+                        <div class="row text-center">
+                            <div class="col">
+                                <i class="fa-solid fa-clock text-warning fs-3 mb-2"></i>
+                                <p class="text-muted mb-1">Prep Time</p>
+                                <h6 id="prep-time-display">15 min</h6>
+                            </div>
+                            <div class="col">
+                                <i class="fa-solid fa-fire-burner text-danger fs-3 mb-2"></i>
+                                <p class="text-muted mb-1">Cook Time</p>
+                                <h6 id="cook-time-display">20 min</h6>
+                            </div>
+                            <div class="col">
+                                <i class="fa-solid fa-users text-primary fs-3 mb-2"></i>
+                                <p class="text-muted mb-1">Servings</p>
+                                <h6 id="servings-display">4 People</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 p-5 card-scroll">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <span id="difficulty-badge" class="badge bg-success me-2"> Easy</span>
+                            <span id="category-badge" class="badge bg-primary">Italian</span>
+                            <h2 id="recipe-name" class="fw-bold mt-3"> Creamy Spaghetti Carbonara </h2>
+                            <p id="recipe-description" class="text-muted">
+                                A classic Italian pasta dish with eggs,
+                                cheese, pancetta and black pepper.
+                            </p>
+                        </div>
+                        <div>
+                            <button class="btn rounded-3 me-2 recipe-btn">
+                                <i class="fa-solid fa-bookmark" style="color:#ef4444;"></i>
+                            </button>
+
+                            <button class="btn rounded-3 recipe-btn">
+                                <i class="fa-solid fa-share-nodes" style="color:#ef4444;"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="time-warning" class="alert alert-danger mt-4 fw-bold">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i> Extended Preparation Time
+                        <p style="color: red; font-weight: normal;">This recipe requires more than 45 minutes to
+                            prepare. Plan accordingly!</p>
+                    </div>
+                    <div class="container mt-4">
+                        <div class="card border-0 shadow rounded-4 p-4">
+                            <ul class="nav nav-tabs mb-4" id="recipeTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active fw-semibold" data-bs-toggle="tab"
+                                        data-bs-target="#ingredients">
+                                        <i class="fa-solid fa-list-check me-2"></i>
+                                        Ingredients
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link fw-semibold" data-bs-toggle="tab"
+                                        data-bs-target="#instructions">
+                                        <i class="fa-solid fa-book-open me-2"></i>
+                                        Instructions
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link fw-semibold" data-bs-toggle="tab"
+                                        data-bs-target="#nutrition">
+                                        <i class="fa-solid fa-chart-pie me-2"></i>
+                                        Nutrition
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link fw-semibold" data-bs-toggle="tab" data-bs-target="#tips">
+                                        <i class="fa-solid fa-lightbulb me-2"></i>
+                                        Chef's Tips
+                                    </button>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="ingredients">
+                                    <div class="bg-warning-subtle rounded-4 p-4">
+                                        <ul id="ingredients-list" class="list-group list-group-flush">
+                                            <li class="list-group-item bg-transparent">
+                                                <span class="badge bg-warning rounded-circle me-2">1</span>
+                                                400g spaghetti pasta
+                                            </li>
+                                            <li class="list-group-item bg-transparent">
+                                                <span class="badge bg-warning rounded-circle me-2">2</span>
+                                                3 large eggs
+                                            </li>
+                                            <li class="list-group-item bg-transparent">
+                                                <span class="badge bg-warning rounded-circle me-2">3</span>
+                                                100g parmesan cheese
+                                            </li>
+                                            <li class="list-group-item bg-transparent">
+                                                <span class="badge bg-warning rounded-circle me-2">4</span>
+                                                Black pepper
+                                            </li>
+                                            <li class="list-group-item bg-transparent">
+                                                <span class="badge bg-warning rounded-circle me-2">5</span>
+                                                Pancetta
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="instructions">
+                                    <div id="instructions-list" class="vstack gap-4">
+                                        <div class="d-flex">
+                                            <div class="bg-warning text-white rounded-4 d-flex align-items-center justify-content-center me-3"
+                                                style="width:50px;height:50px">1
+                                            </div>
+                                            <p class="pt-2">
+                                                Boil the pasta until it becomes al dente.
+                                            </p>
+                                        </div>
+                                        <div class="d-flex">
+                                            <div class="bg-warning text-white rounded-4 d-flex align-items-center  justify-content-center me-3"
+                                                style="width:50px;height:50px">
+                                                2
+                                            </div>
+                                            <p class="pt-2">
+                                                Mix eggs and cheese together in a bowl.
+                                            </p>
+                                        </div>
+                                        <div class="d-flex">
+                                            <div class="bg-warning text-white rounded-4 d-flex align-items-center justify-content-center  me-3"
+                                                style="width:50px;height:50px">
+                                                3
+                                            </div>
+                                            <p class="pt-2">Combine pasta with the sauce and serve hot.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="nutrition">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="bg-light rounded-4 p-3 d-flex justify-content-between">
+                                                <span>
+                                                    <i class="fa-solid fa-fire text-warning me-2"></i>
+                                                    Calories</span>
+                                                <strong id="calories">520 kcal</strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="bg-light rounded-4 p-3 d-flex justify-content-between">
+                                                <span>
+                                                    <i class="fa-solid fa-dumbbell text-primary me-2"></i>
+                                                    Protein</span>
+                                                <strong id="protein">28g</strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="bg-light rounded-4 p-3 d-flex justify-content-between">
+                                                <span>
+                                                    <i class="fa-solid fa-wheat-awn text-warning me-2"></i>
+                                                    Carbs</span>
+                                                <strong id="carbs">62g</strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="bg-light rounded-4 p-3 d-flex justify-content-between">
+                                                <span>
+                                                    <i class="fa-solid fa-droplet text-danger me-2"></i>
+                                                    Fat</span>
+                                                <strong id="fat">18g</strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="bg-light rounded-4 p-3 d-flex justify-content-between">
+                                                <span>
+                                                    <i class="fa-solid fa-seedling text-success me-2"></i>
+                                                    Fiber</span>
+                                                <strong id="fiber">3g</strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="bg-light rounded-4 p-3 d-flex justify-content-between">
+                                                <span>
+                                                    <i class="fa-solid fa-cube text-danger me-2"></i>
+                                                    Sodium</span>
+                                                <strong id="sodium">680mg</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="tips">
+                                    <div id="tips-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container my-5">
+                        <button id="tryAnotherBtn" class="btn text-white px-4 py-3 rounded-4 shadow"
+                            style="background:linear-gradient(135deg,#f97316,#ef4444);">
+                            <i class="fa-solid fa-rotate me-2"></i>
+                            Try Another Recipe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./index.js"></script>
+</body>
+
+</html>
